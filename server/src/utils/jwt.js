@@ -18,12 +18,16 @@ export function verifyToken(token) {
 // sameSite: 'lax' delivers the cookie on normal fetch/XHR in development.
 // A real production deployment putting the API on a different domain than
 // the client needs sameSite: 'none' + secure: true instead.
+
 export function authCookieOptions() {
+  const useSecureCookies = process.env.COOKIE_SECURE === 'true'
+
   return {
     httpOnly: true,
-    secure: env.isProduction,
-    sameSite: env.isProduction ? 'none' : 'lax',
+    secure: useSecureCookies,
+    sameSite: useSecureCookies ? 'none' : 'lax',
     maxAge: TOKEN_MAX_AGE_MS,
     path: '/',
   }
 }
+
